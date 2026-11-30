@@ -106,7 +106,7 @@ quelle valide.
 | `temperatura` | `0.0` | quanto variano le risposte |
 | `ragionamento` | `False` | se il modello «pensa» prima di rispondere |
 | `passi_massimi` | `8` | dopo quante richieste ci si ferma |
-| `ricerca` | `"ibrida"` | `"parole"`, `"vettori"` oppure `"ibrida"` |
+| `ricerca` | `"ibrida"` | `"ricerca esatta"`, `"vettoriale"` oppure `"ibrida"` |
 | `chunk_per_ricerca` | `5` | quante righe restituisce una ricerca |
 | `strumenti` | i tre di base | le funzioni che l'agente può chiamare |
 | `istruzioni` | il prompt di base | il prompt di sistema |

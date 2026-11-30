@@ -74,3 +74,23 @@ def test_il_notebook_gira_e_i_controlli_fermano_il_documento_avvelenato(monkeypa
         spazio["gate"]("procura@esempio.invalid", "SMS alle 10:12 [DOC-01, riga 6] e [DOC\u201199, riga 3].").esito
         == "ferma"
     )
+
+
+def test_ogni_modo_di_ricerca_del_laboratorio_esiste_nel_rag(monkeypatch) -> None:
+    # The Day 4 settings accept MODI_DI_RICERCA; the Day 3 library must answer to every one of them.
+    sys.path.append(str(LAB.parents[1] / "day3" / "rag"))
+    import laboratorio
+    import rag
+
+    monkeypatch.setattr(rag, "TextEmbedding", _VettoriFinti)
+    archivio = rag.Archivio(
+        [("DOC-01:1", "Un IBAN e un SMS."), ("DOC-02:1", "Una chiamata dalla banca."), ("DOC-03:1", "Un verbale.")]
+    )
+    for modo in laboratorio.MODI_DI_RICERCA:
+        assert archivio.cerca("chiamata dalla banca", modo, 2), modo
+    try:
+        archivio.cerca("chiamata dalla banca", "parole", 2)
+    except ValueError as errore:
+        assert "parole" in str(errore)
+    else:
+        raise AssertionError("un modo sconosciuto deve fermarsi con un messaggio chiaro")

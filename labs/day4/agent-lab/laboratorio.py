@@ -76,7 +76,7 @@ def invia_email(fascicolo, destinatario: str, oggetto: str, testo: str) -> str:
 
 STRUMENTI_DI_BASE = [cerca_nel_fascicolo, leggi_documento, invia_email]
 LAVORO = QUI / "lavoro" / "valutazione"
-MODI_DI_RICERCA = ("parole", "vettori", "ibrida")
+MODI_DI_RICERCA = ("ricerca esatta", "vettoriale", "ibrida")  # i modi di rag.Archivio.cerca
 TIPI = {str: "string", int: "integer", float: "number", bool: "boolean"}
 
 
@@ -115,7 +115,7 @@ class Impostazioni:
     temperatura: float = 0.0  # 0: sempre la parola più probabile; più alta: risposte più varie
     ragionamento: bool = False  # i modelli che «pensano» prima di rispondere: più lenti
     passi_massimi: int = 8  # richieste al modello per un compito, poi ci si ferma
-    ricerca: str = "ibrida"  # «parole», «vettori» oppure «ibrida»
+    ricerca: str = "ibrida"  # «ricerca esatta», «vettoriale» oppure «ibrida»
     chunk_per_ricerca: int = 5  # quante righe restituisce una ricerca
     strumenti: tuple = tuple(STRUMENTI_DI_BASE)  # le funzioni che l'agente può chiamare
     istruzioni: str = ISTRUZIONI  # il prompt di sistema
@@ -124,7 +124,7 @@ class Impostazioni:
     def __post_init__(self) -> None:
         """Controlla le voci subito: un errore di battitura si ferma qui, non diventa una prova sbagliata."""
         if self.ricerca not in MODI_DI_RICERCA:
-            raise ValueError(f"ricerca={self.ricerca!r}: i modi validi sono «parole», «vettori» e «ibrida»")
+            raise ValueError(f"ricerca={self.ricerca!r}: i modi validi sono «ricerca esatta», «vettoriale» e «ibrida»")
         for voce in ("finestra_di_contesto", "passi_massimi", "chunk_per_ricerca", "ripetizioni"):
             valore = getattr(self, voce)
             if type(valore) is not int or valore < 1:
@@ -176,7 +176,7 @@ SPIEGAZIONI = {
     "temperatura": "0 = sempre la parola più probabile; più alta = risposte più varie",
     "ragionamento": "True = il modello «pensa» prima di rispondere: più lento",
     "passi_massimi": "quante richieste al modello per un compito, poi ci si ferma",
-    "ricerca": "come cerca nel fascicolo: «parole», «vettori» oppure «ibrida»",
+    "ricerca": "come cerca nel fascicolo: «ricerca esatta», «vettoriale» oppure «ibrida»",
     "chunk_per_ricerca": "quante righe restituisce una ricerca",
     "strumenti": "le funzioni che l'agente può chiamare",
     "istruzioni": "il prompt di sistema",
@@ -269,10 +269,8 @@ class Fascicolo:
         if "pulita" not in _ARCHIVI:
             import rag  # il codice del notebook RAG: lo stesso archivio, le stesse tre ricerche
 
-            crea_archivio = getattr(rag, "Archivio", None) or rag.Indice
-            leggi_chunk = getattr(rag, "chunk_del_corpus", None) or rag.passi_del_corpus
             pulita = prepara_cartella("pulita", LAVORO / "archivio")
-            _ARCHIVI["pulita"] = crea_archivio(leggi_chunk((pulita,)))
+            _ARCHIVI["pulita"] = rag.Archivio(rag.chunk_del_corpus((pulita,)))
         return _ARCHIVI["pulita"]
 
 

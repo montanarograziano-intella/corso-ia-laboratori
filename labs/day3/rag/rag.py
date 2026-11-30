@@ -105,6 +105,8 @@ class Archivio:
                 return per_le_parole + 1 / (60 + posto["vettoriale"][i])
 
             ordine["ibrida"] = sorted(indici, key=lambda i: -fusione(i))
+        if modo not in ordine:
+            raise ValueError(f"modo={modo!r}: i modi validi sono «ricerca esatta», «vettoriale» e «ibrida»")
         return [self.chunk[i] for i in ordine[modo][:k]]
 
 
