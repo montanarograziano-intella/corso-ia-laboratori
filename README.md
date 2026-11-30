@@ -33,8 +33,8 @@ uv sync
 
 ## Prima del giorno 3
 
-I due notebook del giorno 3 scaricano circa 4,6 GB: vanno preparati prima, da una rete veloce. Servono 5 GB liberi e
-una mezz'ora. Dopo aver installato `uv` (su Windows: `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`;
+I due notebook, quello di visione del giorno 3 e quello RAG del giorno 4, scaricano circa 4,6 GB: vanno preparati
+prima, da una rete veloce. Servono 5 GB liberi e una mezz'ora. Dopo aver installato `uv` (su Windows: `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`;
 su macOS e Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`), chiudere e riaprire il terminale, poi:
 
 ```sh
