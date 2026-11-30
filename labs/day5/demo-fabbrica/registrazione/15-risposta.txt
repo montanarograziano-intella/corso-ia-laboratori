@@ -1,0 +1,7 @@
+Corretti entrambi i rilievi e pubblicato il ramo sulla [richiesta di merge !1](https://gitlab.esempio.invalid/ufficio/assistente-fascicolo-demo/-/merge_requests/1).
+
+- La prima riga viene saltata solo se coincide esattamente con l’intestazione.
+- I testi ora indicano quattro strumenti.
+- I nuovi test fallivano prima della correzione; dopo, `make check` è passato con **19 test superati** e nessun segreto rilevato.
+
+Nessun merge eseguito.

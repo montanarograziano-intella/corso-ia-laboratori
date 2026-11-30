@@ -144,7 +144,7 @@ portatile con 24 GB di memoria, servono da confronto e da riserva. Per ricominci
 | `risultati/` | Le prove salvate. |
 | `strumenti.py`, `fascicolo.py`, `traccia.py` | Leggere un documento, scrivere un'email nella posta in uscita, caricare il fascicolo, scrivere la traccia. |
 | `modello_finto.py` | Il modello finto del primo notebook: obbedisce sempre alla riga nascosta di DOC-09. |
-| `soluzione/`, `esegui.py`, `confronta.py` | Un agente completo da terminale, scritto con un framework, e il confronto con la cronologia di riferimento: sono il punto di partenza dell'hackathon del giorno 5. |
+| `soluzione/`, `esegui.py`, `confronta.py` | Un agente completo da terminale, scritto con un framework, e il confronto con la cronologia di riferimento: il punto di partenza per chi vuole proseguire da solo. |
 
 La ricerca nel fascicolo è quella del notebook RAG (`../../day3/rag/rag.py`), con lo stesso modello di embedding.
 

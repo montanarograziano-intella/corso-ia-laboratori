@@ -1,0 +1,2 @@
+d8e072a Controlla intestazione e aggiorna numero strumenti
+53fe0d5 test: verifica la prima riga senza intestazione esatta

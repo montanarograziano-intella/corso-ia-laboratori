@@ -1,0 +1,14 @@
+Ho creato `.agents/skills/revisione/SKILL.md` (43 righe, stesso formato di `nuovo-compito`) e ho aggiunto una riga nella sezione Skill di `AGENTS.md`. Non ho fatto commit e non ho provato la skill su una richiesta di merge vera.
+
+**Come funziona**
+- **Ordine di lettura:** il revisore legge `AGENTS.md` e la specifica. Da `glab` prende solo i nomi dei rami, poi legge la differenza e scrive in tre righe che cosa pensa faccia la modifica. Solo dopo legge descrizione e commenti, e confronta i due quadri.
+- **Tre controlli:** specifica (niente di più, niente di meno), regole di `AGENTS.md`, ingressi che i test non coprono (`DOC-09`, identificativi vuoti, ricerca vuota o con accenti, file vuoti, istruzioni dentro i documenti, limite di 25 richieste).
+- **Rilievi:** ogni rilievo ha gravità, `file:riga` e la prova (comando e output). Senza prova può essere solo una domanda.
+- **Sola lettura:** niente modifiche, commit, approvazione o merge. Le prove si fanno su una copia in cartella temporanea, creata con `git archive`, non con `git worktree`.
+- **Chiusura:** un verdetto di una riga (`Unibile`, `Unibile dopo correzioni` o `Non unibile`) e l'elenco di ciò che non ha potuto verificare. Il rapporto va nella conversazione, non in un file del repository.
+
+**Blind spots**
+- **`git fetch`:** il passo 1 lo richiede e scrive nei riferimenti di `.git`. Non tocca i file del lavoro, ma la regola "sola lettura" non è assoluta su questo punto.
+- **Ordine di lettura:** è una regola scritta, non un controllo tecnico. L'output di `glab mr view --output json` contiene anche la descrizione, quindi il revisore deve leggere solo i due campi dei rami.
+- **Vincolo "agente diverso":** non c'è modo di farlo rispettare dalla skill. Dipende da chi la lancia.
+- **Specifica mancante:** `docs/specifiche/` oggi non esiste. Una richiesta senza specifica diventa subito bloccante.

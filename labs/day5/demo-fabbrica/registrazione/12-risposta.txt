@@ -1,0 +1,18 @@
+Ho pubblicato un solo commento sulla richiesta !1. Lo sha della testa del ramo è rimasto `a25dfc6` fino alla pubblicazione.
+
+`!1 Aggiunge lo strumento per i movimenti del conto: Unibile dopo correzioni, https://gitlab.esempio.invalid/ufficio/assistente-fascicolo-demo/-/merge_requests/1`
+
+**Aspettano la tua decisione**
+- !1, con due rilievi:
+  - **Da correggere**: `strumenti.py` scarta come intestazione la prima riga di dati senza controllarla. Se l'intestazione manca, il primo movimento sparisce in silenzio, contro la specifica. Ho provato con un DOC-05 senza intestazione: il 03/03/2025 risponde "nessun movimento".
+  - **Suggerimento**: la docstring di `agente.py` e AGENTS.md dicono "tre strumenti", ora sono quattro.
+- Il resto è a posto. I 4 esempi di accettazione coincidono con DOC-05 e hanno un test, e specifica e test precedono il codice nei commit. Sulla copia del ramo `make test` passa (17 test) e gitleaks non trova segreti. Date vuote, con spazi o con cifre non ASCII e l'intervallo molto ampio sono gestiti correttamente.
+- **Non verificato**: il comportamento con un modello reale, estratti diversi da DOC-05 e il limite di 25 richieste. gitleaks l'ho eseguito su una copia senza `.git`, quindi non ha controllato la storia git completa. Inoltre le istruzioni dell'agente non citano lo strumento, quindi non so se lo userà.
+
+**Da guardare**: niente.
+
+Non ho approvato né unito nulla. La decisione è tua.
+
+**Blind spots**
+- Il rilievo sull'intestazione riguarda un caso che con il DOC-05 attuale non si presenta.
+- Il comando `glab mr note --message` è deprecato (`glab mr note create` lo sostituisce). Funziona, ma `SKILL.md` andrebbe aggiornata.

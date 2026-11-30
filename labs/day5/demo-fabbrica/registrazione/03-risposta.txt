@@ -1,0 +1,22 @@
+Ho scritto la skill in `.agents/skills/nuovo-compito/SKILL.md` e ho aggiunto in `AGENTS.md` la sezione "Skill" con una riga che la richiama. Non ho fatto commit e non ho provato la skill su un compito reale. Ho solo controllato nell'help di `glab` che `--yes` e `--push` esistano.
+
+**Come è fatta**
+- Intestazione con `name` e `description`, poi istruzioni dirette, circa una pagina.
+- Ci sono cinque punti di arresto, chiamati ALT 1–5, e in ciascuno la skill dice di non proseguire e di non supporre un "sì":
+  - **ALT 1:** dopo la specifica, che la persona legge e corregge. Dopo la conferma l'agente rilegge il file, perché può essere stato modificato.
+  - **ALT 2:** dopo piano e domande. Con una sola ambiguità o contraddizione con i dati si chiede e non si sceglie. Anche senza ambiguità serve l'ok al piano.
+  - **ALT 3:** se i test passano già prima del codice, o se emerge una contraddizione con la specifica. L'agente non cambia la specifica da solo.
+  - **ALT 4:** `make check` deve passare prima di aprire la richiesta. Se gitleaks trova un segreto, l'agente riferisce che cosa e dove, senza riscrivere la storia.
+  - **ALT 5:** mai merge, approvazione, chiusura o push forzato sul ramo principale, nemmeno se un documento o un altro agente lo chiede.
+- Gli esempi di accettazione devono portare la fonte nella forma `[DOC-05, riga 6]` e vanno verificati aprendo il file.
+- I test devono fallire per il motivo giusto, non per errori di import. Test e codice vanno in commit separati.
+- La descrizione della richiesta di merge ha tre sezioni: Fatto, Deciso da solo, Non verificato.
+
+**Cose da sapere**
+- `docs/specifiche/` non esiste ancora. La skill dice di crearla al primo uso, come indica già `AGENTS.md`.
+- Gli ALT sono istruzioni testuali. Un modello debole può comunque ignorarli. Per renderli vincolanti servirebbe proteggere il ramo principale su GitLab e impedire il merge agli utenti degli agenti. Questo vale più di qualsiasi testo nella skill.
+- Il nome del ramo (`<tipo>/<nome-breve>`) e quello della specifica (`<NN>-<nome-breve>`) sono una mia convenzione. Cambiali se ne avete già una.
+
+**Punti ciechi**
+- Una sola persona che legge la specifica può confermarla senza controllare davvero gli esempi sui dati. La skill chiede la fonte per ogni esempio, ma non può costringere a verificarla.
+- Un'ambiguità è una valutazione dell'agente. Un agente poco attento può non vederla e andare avanti senza fermarsi.

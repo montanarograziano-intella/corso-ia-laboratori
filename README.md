@@ -16,6 +16,7 @@ esistono. I domini finiscono in `.invalid` e gli indirizzi IP sono quelli riserv
 | `labs/day3/rag/` | 4, mattina | Un notebook: tre modi di cercare nel fascicolo, e le risposte con la fonte |
 | `labs/day3/fine-tuning/` | 3, pomeriggio | Un esempio da leggere: un modello piccolo adattato a compilare una scheda |
 | `labs/day4/agent-lab/` | 4 | Un notebook: un agente sul fascicolo, su un modello locale, con controlli e traccia |
+| `labs/day5/demo-fabbrica/` | 5 | La demo registrata: dalla specifica al merge con regole e skill; si apre `visore/index.html` |
 | `data/case-file/` | 1, 3, 4 e 5 | Il fascicolo: dieci documenti, un undicesimo in HTML, la foto di un IBAN |
 
 Ogni laboratorio ha il suo `README.md`, con i comandi da eseguire. Si parte da lì.

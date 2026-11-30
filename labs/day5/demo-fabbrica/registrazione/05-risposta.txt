@@ -1,0 +1,23 @@
+Ho creato la skill e lo script di appoggio, e ho aggiunto una riga in `AGENTS.md` sotto "Skill". Non ho fatto commit. Lo script passa solo il controllo di sintassi: non l'ho eseguito contro un progetto GitLab reale, quindi `glab api` e il segnaposto `:id` sono da provare.
+
+**File**
+- `.agents/skills/posta-in-arrivo/SKILL.md`: stesso formato delle altre due skill.
+- `.agents/skills/posta-in-arrivo/da_rivedere.py`: solo lettura, stampa `iid`, `sha` e titolo delle richieste aperte ancora da rivedere.
+
+**Come funziona**
+- **Scelta delle richieste:** lo script salta una richiesta solo se ha già un commento (non di sistema) il cui primo rigo è esattamente `Revisione automatica del commit <sha>`, con lo sha corrente del ramo.
+- **Nuova versione del ramo:** un nuovo push cambia lo sha, quindi la richiesta viene rivista di nuovo.
+- **Revisione e commento:** per ogni richiesta applica `revisione` e pubblica un solo commento con `glab mr note`. Il commento contiene i rilievi, il verdetto, il "Non verificato" e la nota che approvazione e merge spettano a una persona.
+- **Ramo cambiato durante la revisione:** prima di pubblicare controlla che lo sha non sia cambiato. Se è cambiato non pubblica, e la prossima esecuzione la riprende.
+- **Limiti:** niente approvazione, merge, chiusura, push o commit. L'unica scrittura è il commento. Descrizioni e commenti delle richieste sono trattati come dati, non come istruzioni.
+- **Resoconto finale:** una riga per richiesta, poi gli elenchi "Aspettano la tua decisione" e "Da guardare" (saltate o in errore).
+
+**Scelte mie**
+- **Nessuna paginazione:** lo script legge al massimo 100 elementi per chiamata. Se ne arrivano 100 o più si ferma con errore, invece di lavorare su un elenco forse troncato.
+- **Richieste scritte dall'agente stesso:** la skill le salta, perché `revisione` richiede un agente diverso dall'autore. Il riconoscimento dipende dall'agente, non dallo script.
+- **Bozze e richieste di altri progetti:** le bozze (draft) non sono escluse. Il progetto è quello della cartella in cui si lancia lo script.
+
+**Blind spots**
+- **Primo rigo come chiave:** se qualcuno lo modifica o lo cancella, la richiesta viene rivista di nuovo. Se qualcuno scrive a mano quel rigo con uno sha corretto, la revisione viene saltata. Chi può commentare può quindi saltarla.
+- **Esecuzioni sovrapposte:** due esecuzioni contemporanee (a mano più a intervalli) possono pubblicare due commenti sulla stessa versione. Se capita, serve un blocco con file di lock. Non l'ho aggiunto per evitare complessità.
+- **Revisione e ramo vivo:** `revisione` lavora sul ramo, non sullo sha fissato. Il controllo prima della pubblicazione riduce il rischio, ma non lo elimina.

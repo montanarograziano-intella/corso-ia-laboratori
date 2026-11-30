@@ -1,0 +1,14 @@
+dae00f2 Merge branch 'funzione/movimenti-conto' into 'main'
+d8e072a Controlla intestazione e aggiorna numero strumenti
+53fe0d5 test: verifica la prima riga senza intestazione esatta
+a25dfc6 Segnala le righe non leggibili del conto
+6f65e23 test: verifica le righe non leggibili del conto
+17feec3 docs: specifica, le righe non leggibili compaiono sempre
+a9175e8 Aggiunge lo strumento per i movimenti del conto
+ccebd18 test: verifica movimenti conto e fonti
+5650603 docs: skill posta-in-arrivo, la revisione delle richieste in arrivo
+6315351 docs: skill revisione, un secondo agente in sola lettura
+d0ff6f4 docs: skill nuovo-compito, i passi di ogni compito
+80d71b1 chore: comandi install, test e check nel Makefile
+c15ddfe docs: regole del progetto in AGENTS.md
+a560bbe chore: stato iniziale, l'agente del giorno 4 senza regole né comandi

@@ -1,0 +1,29 @@
+diff --git a/strumenti.py b/strumenti.py
+index df6458b..0d7a4f7 100644
+--- a/strumenti.py
++++ b/strumenti.py
+@@ -48,11 +48,22 @@ def movimenti_conto(contesto: Contesto, inizio: str, fine: str) -> str:
+         return "documento non trovato: DOC-05"
+
+     risultati = []
++    intestazione_letta = False
+     for numero, riga in enumerate(documento.righe, 1):
+-        if not re.match(r"[0-9]{2}/[0-9]{2}/[0-9]{4},", riga):
++        if riga.startswith("#") or not riga.strip():
+             continue
+-        data, descrizione, importo, iban = next(csv.reader([riga]))
+-        if data_inizio <= datetime.strptime(data, "%d/%m/%Y").date() <= data_fine:
++        if not intestazione_letta:
++            intestazione_letta = True
++            continue
++        try:
++            data, descrizione, importo, iban = next(csv.reader([riga], strict=True))
++            if not re.fullmatch(formato, data):
++                raise ValueError
++            data_movimento = datetime.strptime(data, "%d/%m/%Y").date()
++        except (csv.Error, ValueError):
++            risultati.append(f"[DOC-05, riga {numero}] riga non leggibile")
++            continue
++        if data_inizio <= data_movimento <= data_fine:
+             risultati.append(f"[DOC-05, riga {numero}] {data} {descrizione} {importo}" + (f" {iban}" if iban else ""))
+     return "\n".join(risultati) or "nessun movimento nell'intervallo"

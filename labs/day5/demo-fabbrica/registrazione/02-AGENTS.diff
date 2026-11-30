@@ -1,0 +1,21 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index ab725d2..eb966fc 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3,11 +3,13 @@
+ ## Che cos'è
+ Assistente per un investigatore che lavora su un fascicolo: cerca nei documenti, li legge, prepara un'email. È un agente basato su `pydantic-ai`, con tre strumenti e un limite di 25 richieste al modello per esecuzione. I dati in `dati/fascicolo/` sono sintetici (uso didattico). Python 3.12 o superiore, gestito con `uv`.
+
+-## Installazione e test
++## Comandi
+ ```
+-uv sync            # installa dipendenze e gruppo dev (pytest)
+-uv run pytest      # esegue i test in tests/
++make install   # installa le dipendenze (uv sync, gruppo dev incluso)
++make test      # esegue i test in tests/
++make check     # test, poi ricerca di segreti in tutta la storia git con gitleaks
+ ```
++Un lavoro è finito solo quando `make check` passa. Se `gitleaks` trova un segreto, il comando indica che cosa e dove (senza mostrarlo) e termina con errore.
+ I test non usano il modello: non servono chiavi API.
+
+ ## Dove stanno le cose

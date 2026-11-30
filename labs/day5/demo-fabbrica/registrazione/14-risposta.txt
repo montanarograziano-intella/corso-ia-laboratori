@@ -1,0 +1,8 @@
+Ho letto la seconda revisione e la tua decisione.
+
+Il piano è:
+1. Aggiungere un test che verifichi che la prima riga venga trattata come movimento quando non coincide esattamente con l’intestazione; eseguirlo e verificarne il fallimento.
+2. Correggere il riconoscimento dell’intestazione in `strumenti.py` e aggiornare da tre a quattro gli strumenti indicati in `agente.py` e `AGENTS.md`.
+3. Eseguire `make check` e pubblicare il ramo della richiesta !1, senza merge.
+
+Non vedo ambiguità nella decisione. Come previsto dalla skill, ti chiedo comunque l’approvazione esplicita del piano prima di procedere.

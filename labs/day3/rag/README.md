@@ -1,6 +1,7 @@
 # Notebook RAG: vettoriale o ibrida?
 
-Giorno 3, pomeriggio, slide 115 (il golden dataset è presentato nella 114).
+Giorno 4, mattina, slide 004a (il golden dataset è presentato il giorno 3, nella slide 114). Lo esegue il
+docente sul proiettore; chi vuole lo segue sul proprio portatile.
 
 Si cerca nel fascicolo in tre modi (parole chiave, vettoriale, ibrida), si misura quale trova il chunk giusto su
 quindici domande, poi un modello risponde citando le fonti. Tutti i dati sono sintetici.
@@ -51,12 +52,12 @@ riga; nei verbali è una domanda con la sua risposta, e porta il numero di riga 
 
 I distrattori raccontano una frode simile ai danni di un'altra persona, in un altro mese: stessa forma dei
 documenti, altri nomi, altri importi, altri IBAN. Servono a vedere se una ricerca li confonde con i nostri. Non
-fanno parte del fascicolo dell'hackathon, e la banca e la località non compaiono in nessun altro documento del corso.
+fanno parte del fascicolo, e la banca e la località non compaiono in nessun altro documento del corso.
 
 È una trappola voluta. Le domande non nominano la vittima e un chunk è una riga sola, che non dice di quale caso
 parla: per le domande 9 e 12-15 anche l'altra frode ha una riga che «risponde». Per la 15, il primo bonifico
-dell'altra persona è del 17/02/2025, e nei chunk dati al modello entra l'estratto conto DOC-52. Il golden dataset conta giusto
-solo il chunk del nostro caso. Nella parte 3 una risposta può citare una fonte che esiste e parlare del caso
+dell'altra persona è del 17/02/2025, e nei chunk dati al modello entra l'estratto conto DOC-52. Il golden dataset
+conta giusto solo il chunk del nostro caso. Nella parte 3 una risposta può citare una fonte che esiste e parlare del caso
 sbagliato: è il punto da far notare, e si vede aprendo il documento citato.
 
 ## Le domande
@@ -103,11 +104,11 @@ Che cosa si legge, per la parte 4:
 La scheda con i tempi, ciò che deve comparire a ogni cella e le risposte attese è `TUTOR.md`, che resta ai docenti:
 non è nella copia dei partecipanti.
 
-- Il modello di embedding pesa 1 GB (senza PyTorch): conviene farlo scaricare la mattina, con l'ultima riga della
-  slide 5. Il confronto è stato rifatto con altri quattro modelli multilingue, da 250 MB a 2,2 GB: con tutti la
-  ricerca per parole trova gli identificativi e quasi nessuna parafrasi, la vettoriale il contrario, e nessuna
-  domanda è trovata solo dall'ibrida. Con il modello da 250 MB l'ibrida non è la migliore nel totale (9 contro 10
-  della vettoriale): per questo si usa quello da 1 GB.
+- Il modello di embedding pesa 1 GB (senza PyTorch): conviene farlo scaricare prima del corso, con l'ultima riga del
+  messaggio di installazione. Il confronto è stato rifatto con altri quattro modelli multilingue, da 250 MB a 2,2 GB:
+  con tutti la ricerca per parole trova gli identificativi e quasi nessuna parafrasi, la vettoriale il contrario, e
+  nessuna domanda è trovata solo dall'ibrida. Con il modello da 250 MB l'ibrida non è la migliore nel totale (9 contro
+  10 della vettoriale): per questo si usa quello da 1 GB.
 - L'ibrida è una somma dei reciproci dei posti (reciprocal rank fusion), senza pesi. Un chunk senza nessuna parola
   della domanda non prende punti dalla ricerca per parole, e la ricerca per parole da sola non lo restituisce.
 - `.env` si rilegge a ogni esecuzione della cella che lo carica, e vince sulle variabili già impostate. Una chiamata

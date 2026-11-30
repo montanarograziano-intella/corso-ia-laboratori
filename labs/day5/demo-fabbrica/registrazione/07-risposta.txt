@@ -1,0 +1,16 @@
+Ho riletto la specifica e verificato gli esempi su `DOC-05`.
+
+### Piano proposto
+
+- **`tests/`**: test senza modello per ciascun esempio, più casi di date non valide, intervallo invertito e documento assente.
+- **`strumenti.py`**: lettura dei movimenti CSV di `DOC-05`, filtro per date e restituzione delle righe con la fonte.
+- **`agente.py`**: esposizione del nuovo strumento e istruzione a usarlo per i movimenti nella cronologia.
+- Esecuzione dei test prima del codice, poi implementazione e `make check`.
+
+**Rischio principale:** associare il numero fisico corretto alla riga CSV, comprese le righe iniziali di commento e intestazione.
+
+### Chiarimento necessario
+
+L’esempio 4 accompagna il risultato vuoto con le fonti delle righe 5 e 6, mentre le decisioni prescrivono `nessun movimento nell'intervallo` **senza fonte**. Intendi che quelle fonti nell’esempio servano solo a documentare la verifica nella specifica, e che lo strumento restituisca esclusivamente il messaggio senza fonte?
+
+Se sì, approvi anche il piano proposto?

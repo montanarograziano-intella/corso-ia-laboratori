@@ -1,0 +1,20 @@
+Nessuna revisione da fare: l'unica richiesta aperta è già rivista nella versione corrente.
+
+`da_rivedere.py` ha restituito un elenco vuoto con exit 0. `glab` è autenticato. Ho controllato a mano che non fosse un falso negativo: la testa del ramo è `a25dfc6b`, e il commento #82536 inizia esattamente con `Revisione automatica del commit a25dfc6b…`. Non ho pubblicato nulla e non ho toccato il ramo.
+
+**Resoconto**
+
+`!1 Aggiunge lo strumento per i movimenti del conto`: già rivista (Unibile dopo correzioni), https://gitlab.esempio.invalid/ufficio/assistente-fascicolo-demo/-/merge_requests/1
+
+**Aspettano la tua decisione**
+- `!1`: la revisione del commit `a25dfc6b` dice Unibile dopo correzioni.
+  - **Da correggere**: in `strumenti.py` la prima riga utile viene scartata come intestazione senza controllarla. Se l'intestazione manca, il primo movimento sparisce in silenzio, contro la specifica. La prova è nel commento.
+  - **Suggerimento**: la docstring di `agente.py` e `AGENTS.md` dicono ancora "tre strumenti", ora sono quattro.
+  - Il primo rilievo della revisione precedente (riga non leggibile) è stato corretto nei 3 commit successivi.
+  - **Non verificato**: il comportamento con un modello reale, estratti diversi da DOC-05, `make check` sulla storia git completa e il limite di 25 richieste.
+
+**Da guardare**: niente.
+
+**Blind spots**
+- Il pull dei commenti si fida dell'autore: tutti i commenti, quelli della revisione automatica e quelli della persona, risultano a nome `ufficio`. Non posso distinguere un'altra revisione automatica da un commento scritto a mano con la stessa prima riga. Se qualcuno lo scrivesse apposta, la versione verrebbe saltata senza revisione.
+- Il rilievo sull'intestazione non è stato verificato da me, perché qui non ho eseguito la skill `revisione`. Se vuoi un secondo parere indipendente sul commit `a25dfc6b`, dimmelo.

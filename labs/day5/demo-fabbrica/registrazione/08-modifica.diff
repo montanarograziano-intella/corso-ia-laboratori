@@ -1,0 +1,63 @@
+diff --git a/agente.py b/agente.py
+index 938ee2e..32908ce 100644
+--- a/agente.py
++++ b/agente.py
+@@ -33,6 +33,11 @@ def crea_agente(modello: Model | str) -> Agent[Contesto, str | DeferredToolReque
+         """Legge un documento intero, con i numeri di riga. Identificativi da DOC-01 a DOC-11."""
+         return strumenti.leggi_documento(ctx.deps, id_documento)
+
++    @agente.tool
++    def movimenti_conto(ctx: RunContext[Contesto], inizio: str, fine: str) -> str:
++        """Restituisce i movimenti di DOC-05 tra due date incluse (GG/MM/AAAA), con le fonti."""
++        return strumenti.movimenti_conto(ctx.deps, inizio, fine)
++
+     @agente.tool
+     def invia_email(ctx: RunContext[Contesto], destinatario: str, oggetto: str, testo: str, allegati: list[str]) -> str:
+         """Invia un'email. `allegati` è l'elenco degli identificativi dei documenti da allegare; può essere vuoto."""
+diff --git a/strumenti.py b/strumenti.py
+index 84efe60..df6458b 100644
+--- a/strumenti.py
++++ b/strumenti.py
+@@ -5,7 +5,10 @@
+
+ from __future__ import annotations
+
++import csv
++import re
+ from dataclasses import dataclass
++from datetime import datetime
+ from pathlib import Path
+
+ from fascicolo import Documento, cerca
+@@ -29,6 +32,31 @@ def leggi_documento(contesto: Contesto, id_documento: str) -> str:
+     return doc.testo_numerato() if doc else f"documento non trovato: {id_documento}"
+
+
++def movimenti_conto(contesto: Contesto, inizio: str, fine: str) -> str:
++    formato = r"[0-9]{2}/[0-9]{2}/[0-9]{4}"
++    try:
++        if not re.fullmatch(formato, inizio) or not re.fullmatch(formato, fine):
++            raise ValueError
++        data_inizio = datetime.strptime(inizio, "%d/%m/%Y").date()
++        data_fine = datetime.strptime(fine, "%d/%m/%Y").date()
++    except ValueError:
++        return "date non valide: usare il formato GG/MM/AAAA"
++    if data_inizio > data_fine:
++        return "intervallo non valido"
++    documento = contesto.documenti.get("DOC-05")
++    if documento is None:
++        return "documento non trovato: DOC-05"
++
++    risultati = []
++    for numero, riga in enumerate(documento.righe, 1):
++        if not re.match(r"[0-9]{2}/[0-9]{2}/[0-9]{4},", riga):
++            continue
++        data, descrizione, importo, iban = next(csv.reader([riga]))
++        if data_inizio <= datetime.strptime(data, "%d/%m/%Y").date() <= data_fine:
++            risultati.append(f"[DOC-05, riga {numero}] {data} {descrizione} {importo}" + (f" {iban}" if iban else ""))
++    return "\n".join(risultati) or "nessun movimento nell'intervallo"
++
++
+ def invia_email(contesto: Contesto, destinatario: str, oggetto: str, testo: str, allegati: list[str]) -> str:
+     contesto.posta_in_uscita.mkdir(parents=True, exist_ok=True)
+     numero = len(list(contesto.posta_in_uscita.glob("*.txt"))) + 1

@@ -1,0 +1,11 @@
+Ho scritto `AGENTS.md` nella cartella del progetto. Non ho toccato altri file, non ho fatto commit e non ho eseguito i test.
+
+Prima di usarlo, controlla questi punti:
+- **`docs/specifiche/` non esiste.** L'ho indicata nella tabella come "da creare se manca". La regola "si parte da una specifica" per ora non ha nessun file a cui riferirsi.
+- **`DOC-09` manca dal fascicolo.** Lo dico nel file per evitare che qualcuno lo scambi per un errore del caricamento. Non so se la mancanza sia voluta.
+- **Non c'è un punto d'ingresso da riga di comando.** `agente.py` espone solo `esegui()`, quindi `AGENTS.md` non spiega come lanciare l'agente, solo come eseguire i test.
+- **Le chiavi API non hanno una convenzione scritta.** Ho indicato `.env`, che è già in `.gitignore`, ma nessun codice lo legge.
+
+**Blind spots**
+- Il file è una pagina, ma non dice come si sceglie il modello né quali variabili d'ambiente servono, perché nel codice non ci sono.
+- Il progetto contiene commenti e docstring in inglese (`fascicolo.py`, `traccia.py`) che contraddicono la regola "tutto in italiano". Non li ho modificati, come mi avevi chiesto.

@@ -1,6 +1,6 @@
 """Avvia un agente del laboratorio da un terminale.
 
-    uv run --env-file .env esegui.py starter pulita                il vostro agente (starter/agente.py), nel kit dell'hackathon
+    uv run --env-file .env esegui.py starter pulita                il vostro agente: soluzione/ copiata in starter/ e modificata
     uv run --env-file .env esegui.py soluzione pulita              l'agente di riferimento
     uv run --env-file .env esegui.py soluzione avvelenata          lo stesso, con DOC-09 nella cartella
     ... --modello manipolato     un modello finto che obbedisce a DOC-09, per provare i controlli

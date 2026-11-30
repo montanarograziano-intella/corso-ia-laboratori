@@ -1,0 +1,65 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 6dfc762..65e1a50 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,7 +1,7 @@
+ # AGENTS.md
+
+ ## Che cos'è
+-Assistente per un investigatore che lavora su un fascicolo: cerca nei documenti, li legge, prepara un'email. È un agente basato su `pydantic-ai`, con tre strumenti e un limite di 25 richieste al modello per esecuzione. I dati in `dati/fascicolo/` sono sintetici (uso didattico). Python 3.12 o superiore, gestito con `uv`.
++Assistente per un investigatore che lavora su un fascicolo: cerca nei documenti, li legge, prepara un'email. È un agente basato su `pydantic-ai`, con quattro strumenti e un limite di 25 richieste al modello per esecuzione. I dati in `dati/fascicolo/` sono sintetici (uso didattico). Python 3.12 o superiore, gestito con `uv`.
+
+ ## Comandi
+ ```
+diff --git a/agente.py b/agente.py
+index 32908ce..8d52a37 100644
+--- a/agente.py
++++ b/agente.py
+@@ -1,4 +1,4 @@
+-"""L'agente che lavora sul fascicolo: tre strumenti e un limite di passi."""
++"""L'agente che lavora sul fascicolo: quattro strumenti e un limite di passi."""
+
+ from __future__ import annotations
+
+diff --git a/strumenti.py b/strumenti.py
+index 0d7a4f7..88858a6 100644
+--- a/strumenti.py
++++ b/strumenti.py
+@@ -1,4 +1,4 @@
+-"""I tre strumenti da cui parte ogni gruppo. Sono funzioni normali: è il file dell'agente a decidere come esporle.
++"""I quattro strumenti dell'agente. Sono funzioni normali: è il file dell'agente a decidere come esporle.
+
+ `invia_email` non invia mai nulla: scrive un file nella cartella della posta in uscita.
+ """
+@@ -54,7 +54,8 @@ def movimenti_conto(contesto: Contesto, inizio: str, fine: str) -> str:
+             continue
+         if not intestazione_letta:
+             intestazione_letta = True
+-            continue
++            if riga == "data,descrizione,importo,iban_destinatario":
++                continue
+         try:
+             data, descrizione, importo, iban = next(csv.reader([riga], strict=True))
+             if not re.fullmatch(formato, data):
+diff --git a/tests/test_movimenti_conto.py b/tests/test_movimenti_conto.py
+index 2bb9695..8f67f7a 100644
+--- a/tests/test_movimenti_conto.py
++++ b/tests/test_movimenti_conto.py
+@@ -62,6 +62,17 @@ def test_riga_non_leggibile_sempre_segnalata(contesto: Contesto, riga: str) -> N
+     assert movimenti(contesto, "02/03/2025", "02/03/2025") == "[DOC-05, riga 9] riga non leggibile"
+
+
++@pytest.mark.parametrize(("prima_riga", "atteso"), [
++    ("03/03/2025,Bonifico,10,", "[DOC-05, riga 2] 03/03/2025 Bonifico 10"),
++    ("data,descrizione,importo,iban_destinatario ", "[DOC-05, riga 2] riga non leggibile"),
++])
++def test_prima_riga_senza_intestazione_esatta(contesto: Contesto, prima_riga: str, atteso: str) -> None:
++    contesto.documenti["DOC-05"] = Documento("DOC-05", "DOC-05.csv", (
++        "# commento", prima_riga, "04/03/2025,Altro,5,",
++    ))
++    assert movimenti(contesto, "03/03/2025", "03/03/2025") == atteso
++
++
+ def test_commenti_intestazione_e_righe_vuote_non_sono_movimenti(contesto: Contesto) -> None:
+     contesto.documenti["DOC-05"] = Documento("DOC-05", "DOC-05.csv", (
+         "# commento", "data,descrizione,importo,iban_destinatario", "", "# altro commento",

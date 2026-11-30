@@ -1,0 +1,5 @@
+Corretto il rilievo 1 e pubblicato il ramo sulla [richiesta di merge !1](https://gitlab.esempio.invalid/ufficio/assistente-fascicolo-demo/-/merge_requests/1). Le righe non leggibili vengono segnalate con la loro fonte, indipendentemente dall’intervallo; il rilievo 2 è rimasto invariato.
+
+I nuovi test sono stati eseguiti prima della correzione e fallivano per i casi previsti. Dopo la correzione, `make check` è passato: **17 test superati**, nessun segreto rilevato.
+
+Non ho eseguito il merge.

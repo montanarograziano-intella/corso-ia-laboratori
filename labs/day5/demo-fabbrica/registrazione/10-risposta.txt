@@ -1,0 +1,7 @@
+Ho letto la specifica aggiornata in `docs/specifiche/01-movimenti-conto.md` e la revisione. Il rilievo 2 resterà invariato.
+
+**Piano:** aggiungere test per righe con campi mancanti o in eccesso, data impossibile e virgolette non chiuse; verificare che falliscano; correggere la lettura; eseguire `make check` e pubblicare il ramo della richiesta !1.
+
+Prima di procedere, serve chiarire un punto: `DOC-05` contiene due righe introduttive e un’intestazione CSV che non sono movimenti. Per riconoscere una riga di movimento malformata **senza scartarla in silenzio**, posso trattare come dati tutte le righe successive all’intestazione `data,descrizione,importo,iban_destinatario`? In tal caso, anche una riga con data mancante o illeggibile verrebbe segnalata.
+
+Approvi questa interpretazione e il piano?

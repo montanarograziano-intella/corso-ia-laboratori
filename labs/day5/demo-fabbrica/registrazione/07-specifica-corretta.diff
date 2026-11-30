@@ -1,0 +1,30 @@
+diff --git a/../registrazione/06-specifica-dell-agente.md b/docs/specifiche/01-movimenti-conto.md
+index 642bf12..f12f85d 100644
+--- a/../registrazione/06-specifica-dell-agente.md
++++ b/docs/specifiche/01-movimenti-conto.md
+@@ -7,15 +7,19 @@ Fornire all'agente uno strumento che restituisca i movimenti dell'estratto conto
+ Invio di richieste alla banca, modifica dell'estratto conto, ricostruzione di orari o di dati non presenti nel documento.
+
+ ## Esempi di accettazione
+-Gli esempi seguenti propongono date nel formato `GG/MM/AAAA` ed estremi inclusi; le scelte sono da confermare nelle domande aperte.
++Date nel formato `GG/MM/AAAA`, estremi inclusi.
+
+ 1. Input: dal 03/03/2025 al 03/03/2025. Risultato: bonifico istantaneo, importo `-4.200,00`, IBAN destinatario `IT87 D999 9999 9990 0000 0123 456` [DOC-05, riga 6].
+ 2. Input: dal 04/03/2025 al 05/03/2025. Risultato: addebito utenza, importo `-89,10`, senza IBAN [DOC-05, riga 7]; bonifico, importo `-1.500,00`, IBAN `IT87 D999 9999 9990 0000 0123 465` [DOC-05, riga 8].
+ 3. Input: dal 28/02/2025 al 01/03/2025. Risultato: accredito stipendio, importo `1.850,00`, senza IBAN [DOC-05, riga 4]; pagamento con carta, importo `-64,30`, senza IBAN [DOC-05, riga 5].
+ 4. Input: dal 02/03/2025 al 02/03/2025. Risultato: nessun movimento; nell'estratto il pagamento del 01/03 precede il bonifico del 03/03 [DOC-05, riga 5] [DOC-05, riga 6].
+
+-## Domande aperte
+-- Gli estremi dell'intervallo sono inclusi? Il formato di input deve essere `GG/MM/AAAA` o un altro?
+-- Come deve rispondere lo strumento a date non valide o a un intervallo invertito?
+-- Deve leggere solo DOC-05 o anche eventuali altri estratti conto presenti nel fascicolo? Come distinguere i conti, se più di uno?
+-- Per intervalli senza movimenti, quale messaggio e quale indicazione di fonte sono richiesti?
++## Decisioni della persona
++- Gli estremi sono inclusi. Le date si passano nel formato `GG/MM/AAAA`.
++- Lo strumento restituisce un testo con un movimento per riga, in questa forma:
++  `[DOC-05, riga 6] 03/03/2025 Bonifico istantaneo -4.200,00 IT87 D999 9999 9990 0000 0123 456`.
++  Se manca l'IBAN, dopo l'importo non si scrive nulla.
++- Lo strumento non si interrompe mai: restituisce un testo. Data non valida: `date non valide: usare il formato
++  GG/MM/AAAA`. Data iniziale dopo quella finale: `intervallo non valido`.
++- Legge solo DOC-05. Se DOC-05 non è nel fascicolo: `documento non trovato: DOC-05`.
++- Intervallo senza movimenti: `nessun movimento nell'intervallo`, senza fonte.

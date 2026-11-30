@@ -1,0 +1,12 @@
+`make check` passa: 2 test superati, nessun segreto trovato (exit 0).
+
+- **`Makefile`**: contiene `install`, `test` e `check`, ciascuno con la riga di spiegazione. `check` dipende da `test`, quindi se i test falliscono la ricerca di segreti non parte.
+- **Ricerca di segreti**: `gitleaks git --redact` scandisce l'intera storia. Il report JSON va in un file temporaneo, che viene cancellato alla fine. Se trova qualcosa, stampa descrizione, regola, file, riga e commit (8 caratteri), mai il valore, e termina con exit 1. Se `gitleaks` stesso non si esegue, termina con exit 2.
+- **`AGENTS.md`**: la sezione «Installazione e test» ora è «Comandi», con i tre `make`, e dice che un lavoro è finito solo quando `make check` passa.
+- **Nessun commit**: ho lasciato `Makefile` e `AGENTS.md` non committati.
+
+**Blind spots**
+- Non ho provato il ramo di errore con un segreto vero: servirebbe un commit di prova. Il formato del messaggio è quindi verificato solo leggendo il codice.
+- `jq` è ora una dipendenza di `make check`, oltre a `gitleaks`. C'è sul tuo Mac ma potrebbe mancare altrove.
+- `gitleaks` scandisce solo i commit già fatti, non le modifiche non committate. Un segreto appena scritto emerge solo dopo il commit.
+- I test girano con Python 3.14.9, mentre `AGENTS.md` richiede 3.12 o superiore. È compatibile.

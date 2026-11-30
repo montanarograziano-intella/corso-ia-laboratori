@@ -1,0 +1,1 @@
+Approvo il piano, prosegui.

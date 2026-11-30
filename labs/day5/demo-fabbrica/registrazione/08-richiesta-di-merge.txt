@@ -1,0 +1,22 @@
+title:	Aggiunge lo strumento per i movimenti del conto
+state:	open
+author:	ufficio
+labels:
+assignees:
+reviewers:
+source_branch:	funzione/movimenti-conto
+target_branch:	main
+comments:	0
+number:	1
+url:	https://gitlab.esempio.invalid/ufficio/assistente-fascicolo-demo/-/merge_requests/1
+--
+## Fatto
+- Aggiunto lo strumento per filtrare i movimenti di DOC-05 con le fonti, secondo docs/specifiche/01-movimenti-conto.md.
+- Registrato lo strumento senza modificare le istruzioni dell’agente.
+- Aggiunti test; make check superato.
+
+## Deciso da solo
+- Nessuna scelta ulteriore rispetto alla specifica e al piano approvato.
+
+## Non verificato
+- Comportamento con un modello reale e con estratti diversi da DOC-05 del fascicolo.

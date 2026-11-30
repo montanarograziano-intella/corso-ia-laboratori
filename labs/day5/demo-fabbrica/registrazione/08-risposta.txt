@@ -1,0 +1,5 @@
+Ho aggiunto e registrato lo strumento per i movimenti di `DOC-05`, senza modificare le istruzioni dell’agente.
+
+- `make check` è passato: 11 test superati e nessun segreto rilevato.
+- Non ho verificato il comportamento con un modello reale.
+- La richiesta di merge è aperta: [!1 — Movimenti del conto](https://gitlab.esempio.invalid/ufficio/assistente-fascicolo-demo/-/merge_requests/1). Non ho eseguito il merge.

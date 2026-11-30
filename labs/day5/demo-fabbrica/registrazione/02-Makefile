@@ -1,0 +1,18 @@
+.PHONY: install test check
+
+install: ## Installa le dipendenze (compreso il gruppo dev)
+	uv sync
+
+test: ## Esegue i test in tests/
+	uv run pytest
+
+check: test ## Esegue i test, poi cerca segreti in tutta la storia git con gitleaks
+	@report=$$(mktemp); trap 'rm -f "$$report"' EXIT; \
+	gitleaks git --no-banner --redact --exit-code 0 -f json -r "$$report" . >/dev/null 2>&1 \
+		|| { echo "ERRORE: gitleaks non si e' eseguito correttamente"; exit 2; }; \
+	if [ "$$(jq length "$$report")" -gt 0 ]; then \
+		echo "ERRORE: trovati segreti nella storia del repository (valori non mostrati):"; \
+		jq -r '.[] | "- \(.Description) (regola \(.RuleID)) in \(.File), riga \(.StartLine), commit \(.Commit[0:8])"' "$$report"; \
+		exit 1; \
+	fi; \
+	echo "OK: nessun segreto trovato"

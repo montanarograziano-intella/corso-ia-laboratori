@@ -1,0 +1,3 @@
+a25dfc6 Segnala le righe non leggibili del conto
+6f65e23 test: verifica le righe non leggibili del conto
+17feec3 docs: specifica, le righe non leggibili compaiono sempre

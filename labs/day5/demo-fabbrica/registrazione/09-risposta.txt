@@ -1,0 +1,32 @@
+Revisione pubblicata sull'unica richiesta aperta. Non ho approvato né unito nulla.
+
+`!1 Aggiunge lo strumento per i movimenti del conto`: **Unibile dopo correzioni**, https://gitlab.esempio.invalid/ufficio/assistente-fascicolo-demo/-/merge_requests/1#note_82531
+
+**Aspettano la tua decisione**
+- `!1`: l'unico rilievo è da correggere, non bloccante. In `strumenti.py` una riga malformata di DOC-05 fa lanciare un'eccezione, mentre la specifica dice che lo strumento "non si interrompe mai" e restituisce sempre un testo. L'ho riprodotto con tre righe aggiunte in memoria nella copia temporanea:
+  - una riga con soli 2 campi dà `ValueError: not enough values to unpack (expected 4, got 2)`;
+  - una riga con 5 campi dà `ValueError: too many values to unpack (expected 4, got 5)`;
+  - una riga con data impossibile (31/02/2025) dà `ValueError: day 31 must be in range 1..28 for month 2 in year 2025`.
+
+  Nei dati attuali non succede.
+- Ho aggiunto anche un suggerimento: la descrizione di una riga di DOC-05 arriva all'agente così com'è, quindi va trattata come dato non fidato.
+
+**Cosa ha retto**
+- Specifica e test sono nel commit precedente al codice.
+- I 4 esempi di accettazione hanno un test e le righe citate corrispondono a DOC-05.
+- I test passano (11).
+- Gli ingressi strani che ho provato danno il testo previsto: data vuota, `\n` finale, cifre non ASCII, `00/03/2025`, `29/02/2024`.
+- Nei 2 commit del ramo gitleaks non trova segreti.
+
+**Non verificato**
+- Il comportamento con un modello reale e il limite di 25 richieste.
+- `make check` completo: gitleaks l'ho eseguito solo sui commit del ramo, non su tutta la storia.
+- Estratti diversi da DOC-05.
+- Python 3.12: le prove sono girate su 3.14.
+
+**Da guardare**
+- Nulla: nessuna richiesta saltata o in errore.
+- `glab` segnala che `--message` è deprecato (meglio `glab mr note create`); il commento è comunque stato pubblicato.
+
+**Blind spots**
+- Ho controllato solo il ramo, non l'effetto sull'agente reale: la nuova docstring dello strumento potrebbe cambiare quando il modello lo sceglie.

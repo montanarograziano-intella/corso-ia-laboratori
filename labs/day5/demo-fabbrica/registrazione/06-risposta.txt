@@ -1,0 +1,5 @@
+Ho preparato la specifica: [`docs/specifiche/01-movimenti-conto.md`](docs/specifiche/01-movimenti-conto.md).
+
+Contiene esempi verificati sull’estratto conto e alcune domande aperte, tra cui l’inclusione delle date estreme e la gestione degli intervalli senza movimenti.
+
+Leggila e correggila se necessario; poi confermami esplicitamente quando posso proseguire con il piano.
